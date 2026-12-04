@@ -19,7 +19,7 @@ jobs:
       run:
         working-directory: apps/javascript
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "20.20.2"
@@ -37,7 +37,7 @@ jobs:
       run:
         working-directory: apps/csharp
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0        # PyDriller, git-churn and hotspot tools need real history
       - uses: actions/setup-dotnet@v4
@@ -51,7 +51,7 @@ jobs:
 
       # ToolRunner lives in its own repository (a third .csproj here would change
       # the platform's project count) and runs against this checkout.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: VISVANTHA/pure-csharp-toolrunner
           path: _toolrunner
@@ -76,7 +76,7 @@ jobs:
       run:
         working-directory: apps/typescript
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -115,7 +115,7 @@ jobs:
   integration-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: apps/csharp/global.json
